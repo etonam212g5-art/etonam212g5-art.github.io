@@ -4,581 +4,345 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Etonam Gabla — Applied Mathematics, Aviation Systems & AI Builder</title>
+  <title>Etonam Gabla — Applied Mathematics, Aviation Meteorology & AI Systems</title>
   <style>
     :root {
-      --bg: #070b14;
-      --bg-soft: #0d1424;
-      --surface: rgba(17, 25, 44, 0.78);
-      --surface-solid: #11192c;
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
       --text: #f8fafc;
       --muted: #94a3b8;
-      --subtle: #64748b;
       --accent: #38bdf8;
       --accent-2: #2dd4bf;
-      --accent-3: #818cf8;
       --border: rgba(148, 163, 184, 0.16);
-      --glow: rgba(56, 189, 248, 0.18);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
-      background-color: var(--bg);
-      background-image:
-        radial-gradient(ellipse 70% 50% at 15% 0%, rgba(56, 189, 248, 0.14), transparent 60%),
-        radial-gradient(ellipse 60% 45% at 85% 10%, rgba(45, 212, 191, 0.10), transparent 60%),
-        radial-gradient(ellipse 50% 40% at 50% 100%, rgba(129, 140, 248, 0.08), transparent 60%),
-        linear-gradient(rgba(148, 163, 184, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+      background: radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.10), transparent 40%),
+                  radial-gradient(circle at 85% 20%, rgba(45, 212, 191, 0.08), transparent 40%),
+                  var(--bg);
       color: var(--text);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
-    a { color: var(--accent); text-decoration: none; transition: color 0.15s ease; }
-    a:hover { color: #7dd3fc; text-decoration: underline; }
-    .container { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
 
-    /* Sticky Glass Header */
-    .nav-wrap {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      background: rgba(7, 11, 20, 0.78);
-      border-bottom: 1px solid var(--border);
-    }
     header {
-      padding: 16px 0;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 14px;
+      gap: 16px;
     }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      font-size: 1.02rem;
-      letter-spacing: 0.6px;
-      color: var(--text);
-    }
-    .brand-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      box-shadow: 0 0 12px var(--accent);
-    }
+    .brand { font-weight: 700; font-size: 1.1rem; letter-spacing: 0.4px; color: var(--text); }
     .brand span { color: var(--accent); }
-    nav { display: flex; gap: 20px; font-size: 0.88rem; flex-wrap: wrap; }
+    nav { display: flex; gap: 20px; font-size: 0.92rem; }
     nav a { color: var(--muted); font-weight: 500; }
     nav a:hover { color: var(--text); text-decoration: none; }
 
-    /* Hero */
-    .hero { padding: 72px 0 42px; }
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
+    .hero { padding: 68px 0 48px; }
+    .pill {
+      display: inline-block;
+      padding: 5px 12px;
       border-radius: 999px;
-      background: rgba(45, 212, 191, 0.10);
-      border: 1px solid rgba(45, 212, 191, 0.30);
-      color: var(--accent-2);
-      font-size: 0.78rem;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--accent);
+      font-size: 0.8rem;
       font-weight: 600;
-      letter-spacing: 0.3px;
-      margin-bottom: 20px;
-    }
-    .pulse {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--accent-2);
-      box-shadow: 0 0 0 4px rgba(45, 212, 191, 0.22);
+      letter-spacing: 0.4px;
+      margin-bottom: 18px;
     }
     h1 {
-      font-size: clamp(2.15rem, 5vw, 3.45rem);
-      line-height: 1.12;
+      font-size: clamp(2.1rem, 4.5vw, 3.2rem);
+      line-height: 1.15;
       font-weight: 800;
-      letter-spacing: -0.025em;
-      margin-bottom: 20px;
-      max-width: 860px;
+      letter-spacing: -0.02em;
+      margin-bottom: 18px;
+      max-width: 820px;
     }
     h1 .grad {
-      background: linear-gradient(95deg, #38bdf8 0%, #2dd4bf 55%, #a5b4fc 100%);
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-    .hero-lead {
+    .hero p {
       font-size: 1.08rem;
       color: var(--muted);
-      max-width: 740px;
-      margin-bottom: 30px;
+      max-width: 720px;
+      margin-bottom: 28px;
     }
-    .hero-lead strong { color: var(--text); font-weight: 600; }
     .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
     .btn {
       display: inline-flex;
       align-items: center;
       gap: 8px;
       padding: 11px 20px;
-      border-radius: 11px;
+      border-radius: 10px;
       font-weight: 600;
-      font-size: 0.9rem;
-      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+      font-size: 0.92rem;
+      transition: transform 0.15s ease, background 0.15s ease;
     }
     .btn-primary {
-      background: linear-gradient(135deg, #38bdf8, #0284c7);
-      color: #062134;
-      box-shadow: 0 8px 24px rgba(56, 189, 248, 0.25);
+      background: linear-gradient(135deg, var(--accent), #0284c7);
+      color: #082f49;
     }
-    .btn-primary:hover { transform: translateY(-2px); color: #062134; text-decoration: none; box-shadow: 0 12px 28px rgba(56, 189, 248, 0.35); }
+    .btn-primary:hover { transform: translateY(-1px); text-decoration: none; }
     .btn-outline {
       background: rgba(255, 255, 255, 0.03);
       border: 1px solid var(--border);
       color: var(--text);
     }
-    .btn-outline:hover { background: rgba(255, 255, 255, 0.08); border-color: rgba(56, 189, 248, 0.45); color: var(--text); text-decoration: none; transform: translateY(-1px); }
+    .btn-outline:hover { background: rgba(255, 255, 255, 0.07); text-decoration: none; }
 
-    /* KPI Strip */
     .stats {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
       gap: 14px;
-      margin: 26px 0 58px;
+      margin: 24px 0 56px;
     }
     .stat-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
-      backdrop-filter: blur(8px);
+      border-radius: 14px;
+      padding: 18px 20px;
     }
-    .stat-val {
-      font-size: 1.65rem;
-      font-weight: 800;
-      background: linear-gradient(90deg, #f8fafc, #94a3b8);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .stat-label { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
+    .stat-val { font-size: 1.55rem; font-weight: 800; color: var(--text); }
+    .stat-label { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
 
-    /* Sections */
-    section { padding: 40px 0; }
-    .sec-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      flex-wrap: wrap;
-      gap: 16px;
-      margin-bottom: 24px;
-    }
+    section { padding: 36px 0; }
     h2 {
-      font-size: 1.55rem;
-      font-weight: 800;
-      letter-spacing: -0.015em;
-      margin-bottom: 4px;
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
     }
-    .sec-sub { color: var(--muted); font-size: 0.94rem; }
+    .sec-sub { color: var(--muted); font-size: 0.95rem; margin-bottom: 24px; }
 
-    /* Interactive Filter Pills */
-    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
-    .filter-btn {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .filter-btn:hover { color: var(--text); border-color: rgba(56, 189, 248, 0.4); }
-    .filter-btn.active {
-      background: rgba(56, 189, 248, 0.16);
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    /* Project Cards */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 18px;
     }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 24px;
+      border-radius: 16px;
+      padding: 22px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      backdrop-filter: blur(8px);
-      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+      transition: border-color 0.2s ease, transform 0.2s ease;
     }
-    .card:hover {
-      border-color: rgba(56, 189, 248, 0.48);
-      transform: translateY(-3px);
-      box-shadow: 0 14px 36px rgba(2, 6, 23, 0.55);
-    }
-    .card.hidden { display: none; }
-    .card.featured {
-      border-color: rgba(45, 212, 191, 0.35);
-      background: linear-gradient(160deg, rgba(17, 25, 44, 0.92), rgba(15, 36, 48, 0.72));
-    }
-    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 13px; }
+    .card:hover { border-color: rgba(56, 189, 248, 0.45); transform: translateY(-2px); }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
     .tag {
-      font-size: 0.71rem;
+      font-size: 0.72rem;
       font-weight: 600;
-      padding: 3px 10px;
+      padding: 3px 9px;
       border-radius: 999px;
-      background: rgba(56, 189, 248, 0.11);
+      background: rgba(56, 189, 248, 0.10);
       color: var(--accent);
-      border: 1px solid rgba(56, 189, 248, 0.18);
     }
-    .tag.green { background: rgba(45, 212, 191, 0.12); color: var(--accent-2); border-color: rgba(45, 212, 191, 0.24); }
-    .tag.purple { background: rgba(129, 140, 248, 0.12); color: #a5b4fc; border-color: rgba(129, 140, 248, 0.24); }
-    .card h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 9px; color: var(--text); }
+    .tag.green { background: rgba(45, 212, 191, 0.12); color: var(--accent-2); }
+    .card h3 { font-size: 1.12rem; font-weight: 700; margin-bottom: 8px; color: var(--text); }
     .card p { font-size: 0.9rem; color: var(--muted); margin-bottom: 16px; }
-    .card-meta {
-      font-size: 0.8rem;
-      color: #cbd5e1;
-      background: rgba(255, 255, 255, 0.03);
-      border-left: 2px solid var(--accent);
-      padding: 8px 10px;
-      border-radius: 0 8px 8px 0;
-      margin-bottom: 16px;
-    }
-    .card-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      padding-top: 10px;
-      border-top: 1px solid rgba(148, 163, 184, 0.10);
-    }
-    .badge-muted { color: var(--subtle); font-weight: 500; font-size: 0.82rem; }
+    .card-links { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.85rem; font-weight: 600; }
 
-    /* Spotlight Book + Research Banner */
-    .spotlight {
-      display: grid;
-      grid-template-columns: 1.25fr 1fr;
-      gap: 18px;
-    }
-    @media (max-width: 820px) {
-      .spotlight { grid-template-columns: 1fr; }
-    }
-    .book-card {
-      background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.75));
-      border: 1px solid rgba(250, 204, 21, 0.30);
-      border-radius: 18px;
-      padding: 26px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .tag.gold { background: rgba(250, 204, 21, 0.12); color: #fde047; border-color: rgba(250, 204, 21, 0.28); }
-
-    /* Skills */
     .skills-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 16px;
     }
     .skill-box {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
+      border-radius: 14px;
+      padding: 18px;
     }
-    .skill-box h4 { font-size: 0.95rem; color: var(--accent); margin-bottom: 10px; font-weight: 700; }
-    .skill-box ul { list-style: none; font-size: 0.87rem; color: var(--muted); }
-    .skill-box li { margin-bottom: 6px; padding-left: 14px; position: relative; }
-    .skill-box li::before { content: "›"; position: absolute; left: 0; color: var(--accent-2); font-weight: 700; }
+    .skill-box h4 { font-size: 0.95rem; color: var(--accent); margin-bottom: 8px; }
+    .skill-box ul { list-style: none; font-size: 0.88rem; color: var(--muted); }
+    .skill-box li { margin-bottom: 5px; }
 
-    /* Credentials */
     .certs {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 12px;
     }
     .cert-item {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px 18px;
+      border-radius: 12px;
+      padding: 14px 16px;
       font-size: 0.88rem;
     }
-    .cert-item strong { display: block; color: var(--text); margin-bottom: 3px; }
+    .cert-item strong { display: block; color: var(--text); margin-bottom: 2px; }
     .cert-item span { color: var(--muted); font-size: 0.82rem; }
-
-    /* Philosophy Quote */
-    .quote-box {
-      margin-top: 24px;
-      padding: 24px 28px;
-      border-radius: 16px;
-      background: rgba(56, 189, 248, 0.05);
-      border: 1px solid rgba(56, 189, 248, 0.20);
-      font-size: 0.98rem;
-      color: #cbd5e1;
-      font-style: italic;
-    }
-    .quote-box span {
-      display: block;
-      margin-top: 8px;
-      font-style: normal;
-      font-size: 0.82rem;
-      color: var(--accent);
-      font-weight: 600;
-    }
 
     footer {
       margin-top: 48px;
-      padding: 28px 0 42px;
+      padding: 28px 0 40px;
       border-top: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 14px;
+      gap: 12px;
       font-size: 0.86rem;
       color: var(--muted);
     }
   </style>
 </head>
 <body>
-  <div class="nav-wrap">
-    <div class="container">
-      <header>
-        <div class="brand"><span class="brand-dot"></span>ETONAM <span>GABLA</span></div>
-        <nav>
-          <a href="#projects">Projects</a>
-          <a href="#publications">Book &amp; Research</a>
-          <a href="#skills">Skills</a>
-          <a href="#credentials">Credentials</a>
-          <a href="#contact">Contact</a>
-        </nav>
-      </header>
-    </div>
-  </div>
-
   <div class="container">
+    <header>
+      <div class="brand">ETONAM <span>GABLA</span></div>
+      <nav>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#credentials">Credentials</a>
+        <a href="#publication">Book</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
     <section class="hero">
-      <div class="status-pill"><span class="pulse"></span>Lomé, Togo · Civil Aviation Ops, Applied Math &amp; AI Systems</div>
-      <h1>Shipping <span class="grad">AI Products, Geophysical Models &amp; Resilient Systems</span> from First Principles.</h1>
-      <p class="hero-lead">
+      <div class="pill">Lomé, Togo · Civil Aviation, Applied Math &amp; AI Builder</div>
+      <h1>Building <span class="grad">AI Systems, Geophysical Models &amp; Zero-Friction Products</span> for Real-World Operations.</h1>
+      <p>
         Synoptic &amp; Aeronautical Meteorological Technician at <strong>ASECNA</strong> (Lomé International Airport),
-        <strong>EAMAC</strong> graduate, published author, and BSc Mathematics candidate. I build high-leverage technical
-        systems for real-world, low-infrastructure environments—spanning WhatsApp-native SaaS for African SMEs,
-        WRF cyclone turbulence research, and operational aviation AI.
+        EAMAC graduate, and BSc Mathematics candidate. I bridge applied mathematics, atmospheric physics, and
+        production software engineering—from WhatsApp-native SaaS for African SMEs to WRF cyclone turbulence research
+        and aviation AI tools.
       </p>
       <div class="cta-row">
         <a class="btn btn-primary" href="https://www.linkedin.com/in/etonam-gabla-585456355" target="_blank" rel="noopener">LinkedIn Profile →</a>
         <a class="btn btn-outline" href="https://github.com/etonam212g5-art" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn btn-outline" href="https://doi.org/10.5281/zenodo.23974437" target="_blank" rel="noopener">CERN / Zenodo Paper</a>
-        <a class="btn btn-outline" href="https://www.amazon.com/dp/B0H75MR2B6" target="_blank" rel="noopener">Amazon Book</a>
+        <a class="btn btn-outline" href="https://doi.org/10.5281/zenodo.23974437" target="_blank" rel="noopener">CERN / Zenodo Preprint</a>
       </div>
     </section>
 
     <div class="stats">
       <div class="stat-card">
         <div class="stat-val">4,900+</div>
-        <div class="stat-label">Lines of production Python &amp; SQL deployed live (Carnet Yi Ngo)</div>
+        <div class="stat-label">Lines of production Python/SQL (Carnet Yi Ngo)</div>
       </div>
       <div class="stat-card">
         <div class="stat-val">2 DOIs</div>
-        <div class="stat-label">CERN / Zenodo geophysical CFD preprint &amp; reproducible code</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-val">2 Editions</div>
-        <div class="stat-label">Published book on Amazon (English &amp; French, 2026)</div>
+        <div class="stat-label">CERN / Zenodo open-science preprint &amp; CFD benchmark</div>
       </div>
       <div class="stat-card">
         <div class="stat-val">30+</div>
-        <div class="stat-label">Aviation meteorology trainees mentored at ASECNA (2024–2026)</div>
+        <div class="stat-label">Aviation meteorology trainees mentored (ASECNA)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">24/7</div>
+        <div class="stat-label">Live international airport weather safety operations</div>
       </div>
     </div>
 
     <section id="projects">
-      <div class="sec-head">
-        <div>
-          <h2>Selected Systems &amp; Projects</h2>
-          <p class="sec-sub">Filter by domain — production SaaS, operational aviation AI, atmospheric physics, and hardware R&amp;D.</p>
-        </div>
-        <div class="filters" id="project-filters">
-          <button class="filter-btn active" data-filter="all">All (6)</button>
-          <button class="filter-btn" data-filter="ai">AI &amp; SaaS</button>
-          <button class="filter-btn" data-filter="aviation">Aviation &amp; Climate</button>
-          <button class="filter-btn" data-filter="hardware">Hardware</button>
-        </div>
-      </div>
-
+      <h2>Selected Projects</h2>
+      <p class="sec-sub">Production software, operational AI tools, and reproducible atmospheric research.</p>
       <div class="grid">
 
-        <div class="card featured" data-cat="ai">
+        <div class="card">
           <div>
-            <div class="tag-row"><span class="tag green">Live Production SaaS</span><span class="tag">WhatsApp API</span><span class="tag">Python · Supabase</span></div>
+            <div class="tag-row"><span class="tag green">Live SaaS</span><span class="tag">WhatsApp API</span><span class="tag">Python · Supabase</span></div>
             <h3>Carnet Yi Ngo</h3>
             <p>
               Zero-app, WhatsApp-native bookkeeping and credit-tracking SaaS built for informal West African merchants.
-              Users record sales, customer credits, and daily expenses via natural text or voice messages without installing any mobile app.
-            </p>
-            <div class="card-meta">Full-stack solo build (~4,900 lines Python/SQL) running live on Render &amp; Supabase with field onboarding in Lomé.</div>
-          </div>
-          <div class="card-links">
-            <span class="badge-muted">Production · West Africa SMEs</span>
-          </div>
-        </div>
-
-        <div class="card" data-cat="aviation">
-          <div>
-            <div class="tag-row"><span class="tag purple">Geophysical CFD</span><span class="tag">WRF Fortran</span><span class="tag">Open Science</span></div>
-            <h3>AS-Flow &amp; Cauchy Tensor Regularization</h3>
-            <p>
-              Analytical derivation and 2D/3D WRF-ARW numerical validation proving why velocity-coupled metric damping
-              injects spurious cyclonic vorticity (24.93× physical damping in Category-5 Cyclone Kenneth), and establishing a Galilean-invariant Cauchy stress tensor fix.
-            </p>
-            <div class="card-meta">Compiled &amp; benchmarked WRF-ARW on 32-core AWS MPI clusters; fully reproducible code &amp; data on CERN/Zenodo.</div>
-          </div>
-          <div class="card-links">
-            <a href="https://doi.org/10.5281/zenodo.23974437" target="_blank" rel="noopener">Preprint DOI →</a>
-            <a href="https://doi.org/10.5281/zenodo.23696076" target="_blank" rel="noopener">Code &amp; Data</a>
-            <a href="https://github.com/etonam212g5-art/AS-FLOW-RESEARCH-LAB" target="_blank" rel="noopener">GitHub</a>
-          </div>
-        </div>
-
-        <div class="card" data-cat="ai aviation">
-          <div>
-            <div class="tag-row"><span class="tag">Math Optimization</span><span class="tag">Aviation Ops</span><span class="tag">Python</span></div>
-            <h3>TDSA — Aeronautical Duty Roster Engine</h3>
-            <p>
-              Automated 24/7 airport shift-scheduling engine powered by a dual-core constrained mathematical optimization
-              model, reducing fatigue risks and replacing error-prone manual rostering.
-            </p>
-            <div class="card-meta">Engineered directly from frontline airport shift constraints at Lomé International Airport.</div>
-          </div>
-          <div class="card-links">
-            <span class="badge-muted">Operational Software · Aviation</span>
-          </div>
-        </div>
-
-        <div class="card" data-cat="ai aviation">
-          <div>
-            <div class="tag-row"><span class="tag green">Edge / Hybrid AI</span><span class="tag">Offline RAG</span><span class="tag">Voice &amp; Text</span></div>
-            <h3>SARIM — AI Meteorological Observer Assistant</h3>
-            <p>
-              Offline-capable local AI assistant built for aeronautical weather observers operating under high stress or
-              degraded connectivity, delivering instant natural-language retrieval of ICAO Annex 3 and WMO regulatory manuals.
-            </p>
-            <div class="card-meta">Designed for zero-downtime aviation safety environments with hybrid cloud/offline fallback architecture.</div>
-          </div>
-          <div class="card-links">
-            <span class="badge-muted">Aviation Safety · Local LLM</span>
-          </div>
-        </div>
-
-        <div class="card" data-cat="aviation">
-          <div>
-            <div class="tag-row"><span class="tag purple">Climate × Aviation</span><span class="tag">ARCO-ERA5</span><span class="tag">OpenSky ADS-B</span></div>
-            <h3>West Africa Altimetry &amp; Climate Climatology</h3>
-            <p>
-              85-year (1940–2025) cloud-optimized climatological pipeline quantifying barometric altimeter errors (D-values),
-              virtual-temperature density-altitude trends, and CFIT flight-safety margins across West Africa.
-            </p>
-            <div class="card-meta">Streams cloud-native Zarr data (ARCO-ERA5) via xarray &amp; Dask without multi-terabyte local storage.</div>
-          </div>
-          <div class="card-links">
-            <span class="badge-muted">Active Research · xarray / Dask</span>
-          </div>
-        </div>
-
-        <div class="card" data-cat="hardware">
-          <div>
-            <div class="tag-row"><span class="tag">Hardware / RF</span><span class="tag">LoRa SX1262</span><span class="tag">Codec2</span></div>
-            <h3>Off-Grid Sovereign Communicator</h3>
-            <p>
-              End-to-end hardware blueprint and BOM architecture for an independent off-grid communicator combining encrypted
-              mesh messaging and ultra-low-bitrate Codec2 voice on ESP32-S3 + LoRa SX1262 with zero cellular reliance.
-            </p>
-            <div class="card-meta">Covers both integrated keyboard (LILYGO T-Deck) and custom touchscreen DIY hardware stacks.</div>
-          </div>
-          <div class="card-links">
-            <span class="badge-muted">Hardware R&amp;D Architecture</span>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <section id="publications">
-      <div class="sec-head">
-        <div>
-          <h2>Published Book &amp; Open Science</h2>
-          <p class="sec-sub">Independent authorship on Amazon and open-access geophysical fluid dynamics archives.</p>
-        </div>
-      </div>
-
-      <div class="spotlight">
-        <div class="book-card">
-          <div>
-            <div class="tag-row">
-              <span class="tag gold">Published on Amazon · 2026</span>
-              <span class="tag">English &amp; French Editions</span>
-            </div>
-            <h3>The World of Tomorrow by Its Sides</h3>
-            <p style="color: var(--muted); font-size: 0.92rem; margin: 10px 0 18px;">
-              Original book published in 2026 (French edition: <em>Le Monde de Demain à Ses Côtés</em>), exploring the
-              technological shifts, structural forces, and human perspectives quietly shaping tomorrow's world.
+              Supports natural text and voice entries, automated ledger calculations, and instant financial summaries on Render + Supabase.
             </p>
           </div>
           <div class="card-links">
-            <a href="https://www.amazon.com/dp/B0H75MR2B6" target="_blank" rel="noopener">Amazon English (B0H75MR2B6) →</a>
-            <a href="https://www.amazon.fr/dp/B0H7BY4J6L" target="_blank" rel="noopener">Amazon Français</a>
-            <a href="https://the-wrt-by-its-sides-production.up.railway.app" target="_blank" rel="noopener">Official Book Site</a>
+            <span>Production · Lomé, Togo</span>
           </div>
         </div>
 
         <div class="card">
           <div>
-            <div class="tag-row">
-              <span class="tag purple">CERN / Zenodo Preprint · 2026</span>
-              <span class="tag">CC BY 4.0 · MIT</span>
-            </div>
-            <h3>Spurious Vorticity in Vector-Coupled Metric Damping</h3>
+            <div class="tag-row"><span class="tag">Geophysical CFD</span><span class="tag">WRF Fortran</span><span class="tag">Open Science</span></div>
+            <h3>AS-Flow &amp; Cauchy Tensor Regularization</h3>
             <p>
-              Full mathematical proof and reproducible benchmark demonstrating parasitic curl generation in vector metric
-              damping and exact annihilation via Cauchy stress tensor regularization.
+              Analytical proof and 2D/3D WRF-ARW numerical validation showing how velocity-coupled metric damping generates
+              spurious cyclonic vorticity (24.93× physical damping in Cyclone Kenneth), and formulating a Galilean-invariant Cauchy stress tensor fix.
             </p>
           </div>
           <div class="card-links">
-            <a href="https://doi.org/10.5281/zenodo.23974437" target="_blank" rel="noopener">Read Preprint →</a>
-            <a href="https://doi.org/10.5281/zenodo.23696076" target="_blank" rel="noopener">Download Dataset &amp; Code</a>
+            <a href="https://doi.org/10.5281/zenodo.23974437" target="_blank" rel="noopener">Preprint DOI</a>
+            <a href="https://doi.org/10.5281/zenodo.23696076" target="_blank" rel="noopener">Code &amp; Data DOI</a>
+            <a href="https://github.com/etonam212g5-art/AS-FLOW-RESEARCH-LAB" target="_blank" rel="noopener">GitHub</a>
           </div>
         </div>
-      </div>
 
-      <div class="quote-box">
-        “Power resides in what is built, not in what is over-argued. Ship working systems quietly, verify them against reality, and let the facts speak.”
-        <span>— Operating Principle</span>
+        <div class="card">
+          <div>
+            <div class="tag-row"><span class="tag">Optimization</span><span class="tag">Aviation Ops</span><span class="tag">Python</span></div>
+            <h3>TDSA — Aeronautical Duty Roster Engine</h3>
+            <p>
+              Automated 24/7 airport shift-scheduling software powered by a dual-core constrained mathematical optimization
+              engine, reducing human fatigue risks and simplifying complex aviation staffing rules.
+            </p>
+          </div>
+          <div class="card-links">
+            <span>Operational Tool · Aviation</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="tag-row"><span class="tag green">Edge AI</span><span class="tag">Offline RAG</span><span class="tag">Voice / Text</span></div>
+            <h3>SARIM — Offline AI Observer Assistant</h3>
+            <p>
+              Local offline AI assistant engineered for aeronautical weather observers working under high stress or degraded
+              connectivity, providing instant voice/text retrieval of ICAO and WMO regulatory procedures.
+            </p>
+          </div>
+          <div class="card-links">
+            <span>Aviation Safety · Local LLM</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="tag-row"><span class="tag">Climate × Aviation</span><span class="tag">ARCO-ERA5</span><span class="tag">ADS-B</span></div>
+            <h3>West Africa Altimetry &amp; Climate Study</h3>
+            <p>
+              85-year (1940–2025) climatological pipeline analyzing barometric altimeter errors (D-values), virtual-temperature
+              density-altitude trends, and CFIT flight-safety risks using cloud-optimized ARCO-ERA5 and OpenSky ADS-B data.
+            </p>
+          </div>
+          <div class="card-links">
+            <span>Ongoing Research · xarray / Dask</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="tag-row"><span class="tag">Hardware / RF</span><span class="tag">LoRa SX1262</span><span class="tag">Codec2</span></div>
+            <h3>Off-Grid Sovereign Communicator</h3>
+            <p>
+              Hardware architecture and prototyping blueprint for an independent mesh messaging and ultra-low-bitrate
+              Codec2 voice communicator built on ESP32-S3 and LoRa SX1262 without cellular or internet reliance.
+            </p>
+          </div>
+          <div class="card-links">
+            <span>Hardware R&amp;D Blueprint</span>
+          </div>
+        </div>
+
       </div>
     </section>
 
     <section id="skills">
-      <div class="sec-head">
-        <div>
-          <h2>Technical &amp; Operational Stack</h2>
-          <p class="sec-sub">Cross-disciplinary capabilities bridging frontline civil aviation, applied math, and production AI.</p>
-        </div>
-      </div>
+      <h2>Core Skills</h2>
+      <p class="sec-sub">Cross-disciplinary stack uniting operational aviation meteorology, mathematics, and full-stack AI.</p>
       <div class="skills-grid">
         <div class="skill-box">
           <h4>Aviation &amp; Atmospheric Science</h4>
@@ -590,7 +354,7 @@
           </ul>
         </div>
         <div class="skill-box">
-          <h4>AI, Optimization &amp; Math</h4>
+          <h4>AI, Optimization &amp; Data</h4>
           <ul>
             <li>Constrained Mathematical Optimization</li>
             <li>Offline Local AI &amp; Hybrid RAG Systems</li>
@@ -603,15 +367,15 @@
           <ul>
             <li>Python, FastAPI, SQL / PostgreSQL (Supabase)</li>
             <li>WhatsApp Business API &amp; Webhooks</li>
-            <li>Cloud Ops (Render, AWS EC2/MPI, Linux)</li>
+            <li>Cloud Deployment (Render, AWS EC2/MPI, Linux)</li>
             <li>Fortran (WRF core), Git &amp; Automation</li>
           </ul>
         </div>
         <div class="skill-box">
-          <h4>Languages &amp; Execution</h4>
+          <h4>Languages &amp; Leadership</h4>
           <ul>
             <li>French (Native / Working)</li>
-            <li>English (Technical, Aviation &amp; Scientific)</li>
+            <li>English (Technical, Scientific &amp; Aviation)</li>
             <li>Mina, Watchi, Ewe (Native)</li>
             <li>Mentoring 30+ trainees &amp; Field Sales Ops</li>
           </ul>
@@ -620,12 +384,8 @@
     </section>
 
     <section id="credentials">
-      <div class="sec-head">
-        <div>
-          <h2>Education &amp; Certifications</h2>
-          <p class="sec-sub">Academic training and international civil aviation credentials.</p>
-        </div>
-      </div>
+      <h2>Education &amp; Certifications</h2>
+      <p class="sec-sub">Formal academic foundation and international civil aviation credentials.</p>
       <div class="certs">
         <div class="cert-item">
           <strong>BSc in Mathematics (In Progress — 2027)</strong>
@@ -654,31 +414,35 @@
       </div>
     </section>
 
+    <section id="publication">
+      <h2>Published Book</h2>
+      <p class="sec-sub">Independent authorship exploring technology, society, and the world ahead.</p>
+      <div class="card">
+        <div>
+          <div class="tag-row"><span class="tag green">Published on Amazon · 2026</span><span class="tag">English &amp; French Editions</span></div>
+          <h3>The World of Tomorrow by Its Sides</h3>
+          <p>
+            Original book authored in 2026 (French edition: <em>Le Monde de Demain à Ses Côtés</em>), examining
+            the structural forces, human choices, and technological shifts shaping tomorrow's world.
+            Available on Amazon in English and French.
+          </p>
+        </div>
+        <div class="card-links">
+          <a href="https://www.amazon.com/dp/B0H75MR2B6" target="_blank" rel="noopener">Amazon (English) →</a>
+          <a href="https://the-wrt-by-its-sides-production.up.railway.app" target="_blank" rel="noopener">Official Book Site</a>
+          <a href="https://www.amazon.fr/dp/B0H7BY4J6L" target="_blank" rel="noopener">Amazon (Français)</a>
+        </div>
+      </div>
+    </section>
+
     <footer id="contact">
       <div>© 2026 Etonam Gabla · Lomé, Togo</div>
       <div style="display:flex; gap:18px; flex-wrap:wrap;">
         <a href="mailto:etonam4gabla@gmail.com">etonam4gabla@gmail.com</a>
         <a href="https://www.linkedin.com/in/etonam-gabla-585456355" target="_blank" rel="noopener">LinkedIn</a>
         <a href="https://github.com/etonam212g5-art" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.amazon.com/dp/B0H75MR2B6" target="_blank" rel="noopener">Amazon Book</a>
       </div>
     </footer>
   </div>
-
-  <script>
-    const buttons = document.querySelectorAll('.filter-btn');
-    const cards = document.querySelectorAll('#projects .card');
-    buttons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        buttons.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const filter = btn.dataset.filter;
-        cards.forEach(card => {
-          const cats = (card.dataset.cat || '').split(' ');
-          card.classList.toggle('hidden', filter !== 'all' && !cats.includes(filter));
-        });
-      });
-    });
-  </script>
 </body>
 </html>
